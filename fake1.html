@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News Detector</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+}
+
+/* Navbar */
+nav {
+    background: #0f172a;
+    padding: 15px 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 22px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(to right, #2563eb, #1e3a8a);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+/* Main Card */
+.card {
+    background: white;
+    width: 90%;
+    max-width: 700px;
+    margin: -40px auto 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+textarea {
+    width: 100%;
+    height: 160px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #0f172a;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>📰 NewsGuard</h1>
+    <ul>
+        <li>Home</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h2>Fake News Detection System</h2>
+    <p>Analyze and verify your news articles instantly</p>
+</section>
+
+<div class="card">
+    <h3>Paste News Article</h3>
+    <textarea id="newsInput" placeholder="Enter news content here..."></textarea>
+    <button onclick="analyzeNews()">Check Authenticity</button>
+    <div id="result" class="result-box"></div>
+</div>
+
+<footer>
+    © 2026 NewsGuard | AI Based Fake News Detection
+</footer>
+
+<script>
+function analyzeNews() {
+    let text = document.getElementById("newsInput").value;
+    let resultBox = document.getElementById("result");
+
+    if (text.trim() === "") {
+        resultBox.style.display = "block";
+        resultBox.style.background = "#facc15";
+        resultBox.style.color = "#000";
+        resultBox.innerHTML = "⚠️ Please enter some news content.";
+        return;
+    }
+
+    // Simple demo logic (not real AI)
+    if (text.length % 2 === 0) {
+        resultBox.style.display = "block";
+        resultBox.style.background = "#dcfce7";
+        resultBox.style.color = "#166534";
+        resultBox.innerHTML = "✅ Likely Real News";
+    } else {
+        resultBox.style.display = "block";
+        resultBox.style.background = "#fee2e2";
+        resultBox.style.color = "#991b1b";
+        resultBox.innerHTML = "❌ Likely Fake News";
+    }
+}
+</script>
+
+</body>
+</html>
